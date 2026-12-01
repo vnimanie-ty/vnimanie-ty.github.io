@@ -1,9 +1,10 @@
 // Service worker: приложение открывается и без интернета.
 // Сначала пробуем сеть (чтобы видеть свежую версию), при ошибке — берём из кэша.
-const CACHE = 'vt-v1';
+const CACHE = 'vt-v2';
 const ASSETS = [
   './', 'index.html', 'app.html', 'manifest.webmanifest',
   'css/landing.css', 'css/app.css', 'js/data.js', 'js/app.js',
+  'img/partners/mospolytech.svg', 'img/partners/profkom-mark.png',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 

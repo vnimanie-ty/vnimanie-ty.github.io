@@ -214,6 +214,10 @@ details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .auth-hero { text-align: center; padding: 28px 0 22px; }
 .auth-logo { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 24px; background: var(--accent); color: #fff; font-size: 40px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 12px 30px rgba(90,79,224,.35), inset 0 -4px 0 rgba(0,0,0,.15); }
 .auth-hero h1 b { color: var(--accent); }
+.partners-strip { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 26px 0 8px; }
+.ps-poly { height: 30px; width: auto; }
+.ps-prof { display: inline-flex; align-items: center; gap: 7px; font-size: 9px; line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+.ps-prof img { height: 22px; mix-blend-mode: multiply; }
 .demo-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
 
 /* admin */

@@ -133,6 +133,12 @@ const TABS = [['home', 'Главная'], ['diary', 'Дневник'], ['practic
 const renderTabbar = active => TABS.map(([id, label]) =>
   `<a href="#/${id}" class="${id === active ? 'on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[id]}</svg>${label}</a>`).join('');
 
+const partnersStrip = () => `
+  <div class="partners-strip">
+    <img src="img/partners/mospolytech.svg" alt="Московский Политех" class="ps-poly">
+    <span class="ps-prof"><img src="img/partners/profkom-mark.png" alt="">Профком<br>Политеха</span>
+  </div>`;
+
 const topBar = (title, backHash) => `<div class="top">${backHash ? `<a class="back" href="${backHash}" aria-label="Назад">‹</a>` : ''}<h1>${title}</h1></div>`;
 
 /* =========================================================
@@ -175,6 +181,7 @@ function screenAuth(r) {
     <button class="btn">Войти</button>
   </form>`}
   <p class="center mt2"><a href="#/admin" class="small">Вход для организаторов</a> · <a href="index.html" class="small">О проекте</a></p>
+  ${partnersStrip()}
   <p class="demo-note">Демо-версия: данные хранятся только на этом устройстве.</p>`;
 }
 
@@ -574,7 +581,9 @@ SCREENS.more = (r, u) => `
     <a href="#/admin"><span class="ico">🛠️</span>Для организаторов<span class="arr">›</span></a>
     <button data-act="logout"><span class="ico">🚪</span>Выйти<span class="arr">›</span></button>
   </div>
-  <button class="link-btn mt2 small" style="color:var(--muted)" data-act="reset">Сбросить все демо-данные</button>`;
+  ${partnersStrip()}
+  <p class="small muted center">Проект Московского Политеха при поддержке Профорганизации</p>
+  <div class="center"><button class="link-btn mt small" style="color:var(--muted)" data-act="reset">Сбросить все демо-данные</button></div>`;
 
 /* =========================================================
    АДМИНКА
