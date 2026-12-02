@@ -22,7 +22,7 @@ function loadDB() {
   return seedDB();
 }
 let db = loadDB();
-SEED_EVENTS.forEach(se => { const e = db.events.find(x => x.id === se.id); if (e && e.title !== se.title && /[„“]|Как отказывать/.test(e.title)) e.title = se.title; });
+SEED_EVENTS.forEach(se => { const e = db.events.find(x => x.id === se.id); if (e && e.title !== se.title && /[„“]|Как отказывать/.test(e.title)) e.title = se.title; if (e && /Профорганизац/.test(e.desc || '')) e.desc = se.desc; });
 const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
 const me = () => { const e = localStorage.getItem(SESSION_KEY); return e ? db.users[e] || null : null; };
 
@@ -138,7 +138,7 @@ const renderTabbar = active => TABS.map(([id, label]) =>
 
 const partnersStrip = () => `
   <div class="partners-strip">
-    <p>Проект Московского Политеха<br>при поддержке Профкома</p>
+    <p>Проект Московского Политеха<br>при поддержке Профкома Политеха</p>
     <div class="partners-strip__logos">
       <img src="img/partners/mospolytech.svg" alt="Московский Политех" class="ps-poly">
       <img src="img/partners/profkom.svg" alt="Профком Политеха" class="ps-prof">
@@ -465,7 +465,7 @@ SCREENS.events = (r, u) => {
     <button data-act="nav" data-to="#/events?my=1" class="${my ? 'on' : ''}">Мои записи (${u.events.filter(id => db.events.some(e => e.id === id && e.date >= today())).length})</button>
   </div>
   ${list.length ? list.map(e => eventCard(e, u)).join('') : `<div class="empty-state"><span class="big">📅</span>${my ? 'Ты пока никуда не записан(а). Загляни во вкладку «Все».' : 'Скоро здесь появятся новые мероприятия.'}</div>`}
-  <p class="small muted center mt2">Мероприятия проекта «Внимание: ты» и Профорганизации Московского Политеха. В демо-версии события приведены для примера.</p>`;
+  <p class="small muted center mt2">Мероприятия проекта «Внимание: ты» и Профкома Политеха. В демо-версии события приведены для примера.</p>`;
 };
 function downloadIcs(e) {
   const dt = e.date.replace(/-/g, '') + 'T' + e.time.replace(':', '') + '00';
