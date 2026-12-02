@@ -1,11 +1,12 @@
 // Service worker: приложение открывается и без интернета.
 // Сначала пробуем сеть (чтобы видеть свежую версию), при ошибке — берём из кэша.
-const CACHE = 'vt-v2';
+const CACHE = 'vt-v3';
 const ASSETS = [
   './', 'index.html', 'app.html', 'manifest.webmanifest',
-  'css/landing.css', 'css/app.css', 'js/data.js', 'js/app.js',
+  'css/fonts.css', 'css/landing.css', 'css/app.css', 'js/data.js', 'js/app.js',
+  'fonts/rubik-cyrillic.woff2', 'fonts/rubik-latin.woff2', 'fonts/cormorant-600i-cyrillic.woff2', 'fonts/cormorant-600i-latin.woff2',
   'img/partners/mospolytech.svg', 'img/partners/profkom-mark.png',
-  'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
 self.addEventListener('install', e => {

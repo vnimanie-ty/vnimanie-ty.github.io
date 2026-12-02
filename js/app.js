@@ -152,8 +152,7 @@ function screenAuth(r) {
   const err = authError ? `<p class="error">${esc(authError)}</p>` : '';
   return `
   <div class="auth-hero">
-    <div class="auth-logo">!</div>
-    <h1>Внимание: <b>ты</b></h1>
+    <div class="brand auth-brand"><b>внимание:</b><i>ты</i></div>
     <p class="muted mt">Платформа заботы о себе<br>для студентов Московского Политеха</p>
   </div>
   <div class="seg">
@@ -193,7 +192,7 @@ SCREENS.test = (r, u) => {
     ${first ? '' : topBar('', '#/more')}
     <div class="center" style="padding-top:${first ? 30 : 0}px">
       <div style="font-size:64px">🧭</div>
-      <h1 class="mt">${first ? `${esc(u.name)}, давай познакомимся` : 'Пройти тест заново'}</h1>
+      <h1 class="mt">${first ? `<span class="serif">${esc(u.name)}</span>, давай познакомимся` : 'Пройти тест заново'}</h1>
       <p class="muted mt">20 коротких вопросов о том, как ты обычно себя чувствуешь и ведёшь. Это займёт около 4 минут.</p>
     </div>
     <div class="card mt2 stack">
@@ -291,7 +290,7 @@ SCREENS.home = (r, u) => {
   const greet = hour < 5 ? 'Доброй ночи' : hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
   return `
   <div class="hello">
-    <div><p>${DOW_LONG[now.getDay()]}, ${now.getDate()} ${MONTHS_GEN[now.getMonth()]}</p><h1>${greet}, ${esc(u.name)}</h1></div>
+    <div><p>${DOW_LONG[now.getDay()]}, ${now.getDate()} ${MONTHS_GEN[now.getMonth()]}</p><h1>${greet}, <span class="serif">${esc(u.name)}</span></h1></div>
     <a class="avatar" href="#/more">${esc(u.name[0].toUpperCase())}</a>
   </div>
 

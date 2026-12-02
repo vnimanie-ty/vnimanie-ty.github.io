@@ -1,15 +1,15 @@
 /* «Внимание: ты» — контент демо-версии */
 
 const SCALES = [
-  { id: 'emotions',   name: 'Эмоции',      emoji: '😊', color: '#F08A3C', soft: '#FDEBDC',
+  { id: 'emotions',   name: 'Эмоции',      emoji: '😊', color: '#E39A3B', soft: '#FBEAD2',
     desc: 'Умение замечать, называть и проживать свои чувства' },
-  { id: 'boundaries', name: 'Границы',     emoji: '🛡️', color: '#4A78E8', soft: '#E1EAFC',
+  { id: 'boundaries', name: 'Границы',     emoji: '🛡️', color: '#4F86B5', soft: '#E0EBF4',
     desc: 'Умение говорить «нет» и беречь своё пространство' },
-  { id: 'conflicts',  name: 'Конфликты',   emoji: '⚡', color: '#E0525E', soft: '#FBE1E3',
+  { id: 'conflicts',  name: 'Конфликты',   emoji: '⚡', color: '#E35089', soft: '#FBE1EB',
     desc: 'Умение спорить без вреда себе и другим' },
-  { id: 'relations',  name: 'Отношения',   emoji: '🤝', color: '#22A391', soft: '#D9F2EE',
+  { id: 'relations',  name: 'Отношения',   emoji: '🤝', color: '#42979A', soft: '#DCEEEE',
     desc: 'Поддержка рядом и безопасность в группе' },
-  { id: 'addictions', name: 'Зависимости', emoji: '🔗', color: '#8763DB', soft: '#EBE3FA',
+  { id: 'addictions', name: 'Зависимости', emoji: '🔗', color: '#8C74C4', soft: '#ECE6F6',
     desc: 'Контроль над привычками: телефон, игры, вещества' },
 ];
 
