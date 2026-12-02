@@ -24,5 +24,4 @@
 .brand { display: flex; width: fit-content; flex-direction: column; line-height: .86; color: #2A2A2A; text-decoration: none; }
 .brand b { font-family: 'Rubik', sans-serif; font-weight: 700; letter-spacing: -0.05em; text-transform: lowercase; }
 .brand i { font-family: 'Cormorant', Georgia, serif; font-style: italic; font-weight: 600; color: #42979A; font-size: 1.12em; letter-spacing: 0; margin-top: -.02em; }
-.brand--inline { flex-direction: row; align-items: baseline; gap: .22em; }
 .serif { font-family: 'Cormorant', Georgia, serif; font-style: italic; font-weight: 600; color: #42979A; letter-spacing: 0; font-size: 1.12em; line-height: .9; }
