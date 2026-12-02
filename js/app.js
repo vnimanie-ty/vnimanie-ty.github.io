@@ -94,7 +94,7 @@ function parseRoute() {
 const go = hash => { if (location.hash === hash) render(); else location.hash = hash; };
 
 const TAB_OF = { home: 'home', results: 'home', diary: 'diary', practice: 'practice', events: 'events',
-  more: 'more', library: 'more', article: 'more', support: 'more', wins: 'more' };
+  more: 'more', library: 'more', article: 'more', support: 'more', wins: 'more', about: 'more' };
 
 function render(keepScroll) {
   const r = parseRoute();
@@ -106,8 +106,8 @@ function render(keepScroll) {
     tabbar.hidden = true;
     view.className = 'view view--plain';
   } else if (!u) {
-    if (r.name !== 'auth') return location.replace('#/auth');
-    view.innerHTML = screenAuth(r);
+    if (r.name !== 'auth' && r.name !== 'about') return location.replace('#/auth');
+    view.innerHTML = r.name === 'about' ? SCREENS.about(r, null) : screenAuth(r);
     tabbar.hidden = true;
     view.className = 'view view--plain';
   } else if (!u.tests.length && r.name !== 'test') {
@@ -188,7 +188,7 @@ function screenAuth(r) {
     ${err}
     <button class="btn">Войти</button>
   </form>`}
-  <p class="center mt2"><a href="#/admin" class="small">Вход для организаторов</a> · <a href="index.html" class="small">О проекте</a></p>
+  <p class="center mt2"><a href="#/admin" class="small">Вход для организаторов</a> · <a href="#/about" class="small">О проекте</a></p>
   ${partnersStrip()}
   <p class="demo-note">Демо-версия: данные хранятся только на этом устройстве${isStandalone() ? '' : '. Хочешь пользоваться с экрана «Домой»? Сначала установи приложение, потом регистрируйся в нём'}.</p>`;
 }
@@ -582,6 +582,32 @@ SCREENS.support = (r, u) => {
   <div class="card">${contactsList(HELP_CONTACTS)}</div>`;
 };
 
+/* ---------- о проекте ---------- */
+SCREENS.about = (r, u) => `${topBar('О проекте', u ? '#/more' : '#/auth')}
+  <div class="brand about-brand"><b>внимание:</b><i>ты</i></div>
+  <div class="card">
+    <h3>Забота о себе — это <span class="serif">навык</span></h3>
+    <p class="muted mt">«Внимание: ты» помогает студентам развивать саморефлексию: понимать свои эмоции, выстраивать личные границы и решать конфликты без вреда. Здесь собраны материалы о причинах и механизмах буллинга, зависимого поведения и межличностных конфликтов.</p>
+    <p class="muted mt">Платформа — отправная точка для участия в мероприятиях проекта, которые развивают эмпатию и командное взаимодействие, и способ оставаться на связи после них.</p>
+  </div>
+  <div class="card">
+    <h3>Что внутри</h3>
+    <ul class="points mt">
+      <li>Тест по пяти навыкам и личный индекс</li>
+      <li>Дневник эмоций и трекер привычек</li>
+      <li>Практические задания на каждый навык</li>
+      <li>Статьи психологов</li>
+      <li>Мероприятия проекта с записью и напоминаниями</li>
+      <li>Контакты психологической помощи</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Пять навыков</h3>
+    <div class="scale-legend mt">${SCALES.map(s => `${scaleTag(s)}<span class="small muted">${s.desc}</span>`).join('')}</div>
+  </div>
+  ${partnersStrip()}
+  <a class="btn btn--ghost mt2" href="index.html" target="_blank" rel="noopener">Открыть сайт проекта ↗</a>`;
+
 /* ---------- мои победы ---------- */
 SCREENS.wins = (r, u) => `${topBar('Мои победы', '#/more')}
   <form class="card" data-form="win">
@@ -617,7 +643,7 @@ SCREENS.more = (r, u) => `
     <button data-act="retest"><span class="ico">🧭</span>Пройти тест заново<span class="arr">›</span></button>
   </div>
   <div class="menu mt">
-    <a href="index.html"><span class="ico">ℹ️</span>О проекте<span class="arr">›</span></a>
+    <a href="#/about"><span class="ico">ℹ️</span>О проекте<span class="arr">›</span></a>
     <a href="#/admin"><span class="ico">🛠️</span>Для организаторов<span class="arr">›</span></a>
     <button data-act="logout"><span class="ico">🚪</span>Выйти<span class="arr">›</span></button>
   </div>
