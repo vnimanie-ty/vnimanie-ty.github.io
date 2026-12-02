@@ -1,9 +1,9 @@
 // Service worker: приложение открывается и без интернета.
 // Сначала пробуем сеть (чтобы видеть свежую версию), при ошибке — берём из кэша.
-const CACHE = 'vt-v3';
+const CACHE = 'vt-v4';
 const ASSETS = [
   './', 'index.html', 'app.html', 'manifest.webmanifest',
-  'css/fonts.css', 'css/landing.css', 'css/app.css', 'js/data.js', 'js/app.js',
+  'css/fonts.css?v=4', 'css/landing.css?v=4', 'css/app.css?v=4', 'js/data.js?v=4', 'js/app.js?v=4',
   'fonts/rubik-cyrillic.woff2', 'fonts/rubik-latin.woff2', 'fonts/cormorant-600i-cyrillic.woff2', 'fonts/cormorant-600i-latin.woff2',
   'img/partners/mospolytech.svg', 'img/partners/profkom-mark.png',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
