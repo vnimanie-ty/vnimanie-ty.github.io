@@ -138,8 +138,11 @@ const renderTabbar = active => TABS.map(([id, label]) =>
 
 const partnersStrip = () => `
   <div class="partners-strip">
-    <img src="img/partners/mospolytech.svg" alt="Московский Политех" class="ps-poly">
-    <img src="img/partners/profkom.svg" alt="Профком Политеха" class="ps-prof">
+    <p>Проект Московского Политеха<br>при поддержке Профкома</p>
+    <div class="partners-strip__logos">
+      <img src="img/partners/mospolytech.svg" alt="Московский Политех" class="ps-poly">
+      <img src="img/partners/profkom.svg" alt="Профком Политеха" class="ps-prof">
+    </div>
   </div>`;
 
 const topBar = (title, backHash) => `<div class="top">${backHash ? `<a class="back" href="${backHash}" aria-label="Назад">‹</a>` : ''}<h1>${title}</h1></div>`;
@@ -594,8 +597,7 @@ SCREENS.more = (r, u) => `
     <button data-act="logout"><span class="ico">🚪</span>Выйти<span class="arr">›</span></button>
   </div>
   ${partnersStrip()}
-  <p class="small muted center">Проект Московского Политеха при поддержке Профорганизации</p>
-  <div class="center"><button class="link-btn mt small" style="color:var(--muted)" data-act="reset">Сбросить все демо-данные</button></div>`;
+  <div class="center"><button class="reset-link" data-act="reset">Сбросить все демо-данные</button></div>`;
 
 /* =========================================================
    АДМИНКА
