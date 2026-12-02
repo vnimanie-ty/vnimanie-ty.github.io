@@ -1,8 +1,8 @@
 /* «внимание: ты» — лендинг, журнальное направление.
    Палитра: фон (бежевый), текст (#2A2A2A), один акцент (зелёный). Розовый — только для срочной помощи. */
 :root {
-  --bg: #F6EBDD;
-  --paper: #FFFCF7;
+  --bg: #FAF4EC;
+  --paper: #FFFFFF;
   --text: #2A2A2A;
   --muted: #5E5852;
   --line: #E2D3BF;
@@ -51,7 +51,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .btn:focus-visible { border-radius: 999px; }
 
 /* ---------- шапка ---------- */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(246,235,221,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 20; background: rgba(250,244,236,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .top__in { display: flex; align-items: center; gap: 2rem; height: 76px; }
 .top__logo { font-size: 1.5rem; text-decoration: none; }
 .top__nav { display: flex; gap: 1.8rem; margin-left: auto; font-size: .95rem; }

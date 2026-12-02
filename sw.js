@@ -1,9 +1,9 @@
 // Service worker: приложение открывается и без интернета.
 // Сначала пробуем сеть (чтобы видеть свежую версию), при ошибке — берём из кэша.
-const CACHE = 'vt-v16';
+const CACHE = 'vt-v17';
 const ASSETS = [
   './', 'index.html', 'app.html', 'manifest.webmanifest',
-  'css/fonts.css?v=16', 'css/landing.css?v=16', 'css/app.css?v=16', 'js/typo.js?v=16', 'js/data.js?v=16', 'js/app.js?v=16',
+  'css/fonts.css?v=17', 'css/landing.css?v=17', 'css/app.css?v=17', 'js/typo.js?v=17', 'js/data.js?v=17', 'js/app.js?v=17',
   'fonts/rubik-cyrillic.woff2', 'fonts/rubik-latin.woff2', 'fonts/cormorant-600i-cyrillic.woff2', 'fonts/cormorant-600i-latin.woff2',
   'img/partners/mospolytech.svg', 'img/partners/profkom.svg',
   'img/screens/home.jpg', 'img/screens/results.jpg', 'img/screens/diary.jpg',
