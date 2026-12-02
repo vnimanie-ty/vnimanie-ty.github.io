@@ -6,12 +6,13 @@
   const reShort = new RegExp('(^|[\\s\\u00A0(«])(' + SHORT + ')\\s+', 'gi');
   const reDash = /\s+(—|–)/g;
   const reNum = /(\d)\s+(?=[А-Яа-яЁё%])/g;
+  const reHyph = /([А-Яа-яЁё])-(то|либо|нибудь|ка|таки|за)(?![А-Яа-яЁё])/g; // «кем-то» не разрывается по дефису
   const SKIP = 'script,style,textarea,input,select,option,code,pre';
 
   function fix(text) {
     let t = text, prev;
     do { prev = t; t = t.replace(reShort, (m, a, w) => a + w + NBSP); } while (t !== prev); // «и в», «а с» подряд
-    return t.replace(reDash, NBSP + '$1').replace(reNum, '$1' + NBSP);
+    return t.replace(reDash, NBSP + '$1').replace(reNum, '$1' + NBSP).replace(reHyph, '$1\u2011$2');
   }
 
   window.typograph = function (root) {

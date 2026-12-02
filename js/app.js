@@ -56,19 +56,22 @@ const scaleTag = s => `<span class="tag" style="--c:${s.color};--soft:${s.soft}"
 
 /* ---------- тест: подсчёт ---------- */
 function scoreTest(answers) {
-  const sums = {}; const risk = new Set();
+  const sums = {}; const counts = {}; const risk = new Set(); const flags = new Set();
   QUESTIONS.forEach((q, i) => {
     const v = answers[i];
     sums[q.scale] = (sums[q.scale] || 0) + (q.reverse ? 4 - v : v);
+    counts[q.scale] = (counts[q.scale] || 0) + 1;
     if (q.risk && v >= 3) risk.add(q.scale);
+    if (q.flag && v >= q.flagFrom) flags.add(q.flag);
   });
+  if (flags.has('selfharm')) risk.add('emotions');
   const scores = {};
   SCALES.forEach(s => {
-    scores[s.id] = Math.round((sums[s.id] / 16) * 100) / 10;
+    scores[s.id] = Math.round((sums[s.id] / (counts[s.id] * 4)) * 100) / 10; // всегда 0–10, сколько бы ни было вопросов
     if (scores[s.id] < 2.5) risk.add(s.id);
   });
   const overall = Math.round((SCALES.reduce((a, s) => a + scores[s.id], 0) / SCALES.length) * 10) / 10;
-  return { scores, overall, risk: [...risk] };
+  return { scores, overall, risk: [...risk], flags: [...flags] };
 }
 const level = v => (v < 4 ? 'low' : v <= 7 ? 'mid' : 'high');
 const LEVEL_LABEL = { low: 'Стоит обратить внимание', mid: 'В норме', high: 'Сильная сторона' };
@@ -199,7 +202,7 @@ SCREENS.test = (r, u) => {
     <div class="center" style="padding-top:${first ? 30 : 0}px">
       <div style="font-size:64px">🧭</div>
       <h1 class="mt">${first ? `<span class="serif">${esc(u.name)}</span>, давай познакомимся` : 'Пройти тест заново'}</h1>
-      <p class="muted mt">20 коротких вопросов о том, как ты обычно себя чувствуешь и ведёшь. Это займёт около 4 минут.</p>
+      <p class="muted mt">${QUESTIONS.length} коротких ${plural(QUESTIONS.length, 'вопрос', 'вопроса', 'вопросов')} о том, как ты обычно себя чувствуешь и ведёшь. Это займёт около 5 минут.</p>
     </div>
     <div class="card mt2 scale-legend">
       ${SCALES.map(s => `${scaleTag(s)}<span class="small muted">${s.desc}</span>`).join('')}
@@ -225,14 +228,36 @@ SCREENS.test = (r, u) => {
 };
 
 /* ---------- результаты ---------- */
-function riskBlock(riskScales) {
+function riskBlock(riskScales, flags = []) {
+  if (flags.includes('selfharm')) {
+    return `
+  <div class="risk">
+    <h3>💜 Тебе может быть важно поговорить с кем-то</h3>
+    <p class="small muted">Когда очень тяжело, хочется хоть как-то это остановить — это понятно. Ты не один(одна), и с этим можно справиться вместе со специалистом. Позвонить можно прямо сейчас — бесплатно и анонимно.</p>
+    ${contactsList([HELP_CONTACTS[1], HELP_CONTACTS[2], HELP_CONTACTS[5], HELP_CONTACTS[0]])}
+    <a href="#/support" class="btn btn--soft btn--sm mt">Все контакты помощи</a>
+  </div>`;
+  }
   if (!riskScales.length) return '';
   return `
   <div class="risk">
     <h3>💜 Тебе может быть важно поговорить с кем-то</h3>
-    <p class="small muted">Некоторые ответы говорят о том, что сейчас может быть непросто${riskScales.length ? ` (${riskScales.map(id => scaleById(id).name.toLowerCase()).join(', ')})` : ''}. Это нормально — просить о помощи. Специалисты помогут бесплатно и конфиденциально.</p>
+    <p class="small muted">Некоторые ответы говорят о том, что сейчас может быть непросто (${riskScales.map(id => scaleById(id).name.toLowerCase()).join(', ')}). Это нормально — просить о помощи. Специалисты помогут бесплатно и конфиденциально.</p>
     ${contactsList(HELP_CONTACTS.slice(0, 3))}
     <a href="#/support" class="btn btn--soft btn--sm mt">Все контакты помощи</a>
+  </div>`;
+}
+function bullyBlock(flags = []) {
+  if (!flags.includes('bully')) return '';
+  const art = db.articles.find(a => a.id === 'a2') || db.articles.find(a => a.scales.includes('relations'));
+  return `
+  <div class="card card--tint">
+    <h3>🤝 Иногда мы задеваем других, не замечая этого</h3>
+    <p class="small muted mt">Шутка, которая смешна всем, кроме одного человека, или реакция под чужим сообщением в чате — для него это может быть очень больно. Это не делает тебя плохим человеком, но об этом стоит подумать.</p>
+    <div class="row mt" style="gap:8px;flex-wrap:wrap">
+      ${art ? `<a href="#/article/${art.id}" class="btn btn--soft btn--sm">Почитать про травлю</a>` : ''}
+      <a href="#/practice" class="btn btn--ghost btn--sm">Задание «Глазами другого»</a>
+    </div>
   </div>`;
 }
 function contactsList(list) {
@@ -263,7 +288,7 @@ SCREENS.results = (r, u) => {
     <div class="index-big mt">${t.overall.toFixed(1)}<small> / 10</small></div>
     <p class="small muted mt">Индекс — среднее по пяти шкалам. Чем выше балл, тем увереннее ты чувствуешь себя в этой сфере.</p>
   </div>
-  <div class="mt">${riskBlock(t.risk)}</div>
+  <div class="mt">${riskBlock(t.risk, t.flags)}${bullyBlock(t.flags)}</div>
   <div class="card">${scaleBars(t, true)}</div>
   <p class="small muted mt center">Тест не является психологическим диагнозом и не заменяет консультацию специалиста.</p>
   ${u.tests.length > 1 ? `
@@ -631,6 +656,8 @@ ADMIN.stats = () => {
   const regs = users.reduce((a, u) => a + u.events.length, 0);
   const diary = users.reduce((a, u) => a + u.diary.length, 0);
   const risk = tested.filter(u => lastTest(u).risk.length).length;
+  const selfharm = tested.filter(u => (lastTest(u).flags || []).includes('selfharm')).length;
+  const bully = tested.filter(u => (lastTest(u).flags || []).includes('bully')).length;
   const avg = {}; SCALES.forEach(s => { avg[s.id] = tested.length ? Math.round(tested.reduce((a, u) => a + lastTest(u).scores[s.id], 0) / tested.length * 10) / 10 : 0; });
   return `
   <div class="grid2">
@@ -641,7 +668,12 @@ ADMIN.stats = () => {
   </div>
   <div class="section-title"><h2>Средние баллы по шкалам</h2></div>
   <div class="card">${tested.length ? scaleBars({ scores: avg }, false) : '<p class="muted">Пока никто не прошёл тест.</p>'}</div>
-  <div class="card card--warn mt"><b>${risk}</b> ${plural(risk, 'студент', 'студента', 'студентов')} с признаками риска по результатам теста. Им показаны контакты помощи. Данные обезличены.</div>
+  <div class="card card--warn mt stack">
+    <div><b>${risk}</b> ${plural(risk, 'студент', 'студента', 'студентов')} с признаками риска по результатам теста</div>
+    <div><b>${selfharm}</b> — с признаками самоповреждения</div>
+    <div><b>${bully}</b> — с признаками участия в травле</div>
+    <p class="small muted">Студентам с признаками риска показаны контакты помощи. Данные обезличены.</p>
+  </div>
   <div class="section-title"><h2>Запись на события</h2></div>
   <div class="card">${db.events.slice().sort((a, b) => a.date.localeCompare(b.date)).map(e => `<div class="row row--between" style="padding:7px 0"><span class="small">${fmtDate(e.date)} · ${esc(e.title)}</span><b>${regCount(e.id)}/${e.capacity}</b></div>`).join('')}</div>`;
 };
