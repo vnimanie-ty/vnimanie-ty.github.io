@@ -520,20 +520,30 @@ SCREENS.article = (r, u) => {
 SCREENS.support = (r, u) => {
   const mine = db.questions.filter(q => q.user === u.email).slice().reverse();
   return `${topBar('Поддержка', '#/more')}
+  <div class="card card--accent spp">
+    <h3>Поговорить с психологом</h3>
+    <p class="small mt">Служба психологической помощи Московского Политеха. Бесплатно и конфиденциально, очно и онлайн.</p>
+    <div class="spp__btns mt">
+      <a class="btn btn--light" href="https://t.me/MoscowPolytechBot" target="_blank" rel="noopener">Записаться в Telegram</a>
+      <a class="btn btn--outline" href="mailto:psycholog@mospolytech.ru">Написать на почту</a>
+    </div>
+    <p class="small spp__phone">Телефон: <a href="tel:+74952230541">+7 495 223-05-41</a>, пн–пт</p>
+  </div>
+
   <form class="card" data-form="question">
     <h3>💬 Анонимный вопрос психологу</h3>
-    <p class="small muted mt">Психолог увидит только текст вопроса — без имени и почты. Ответ появится здесь, обычно в течение 2–4 дней.</p>
+    <div class="demo-banner mt"><b>Демо-версия.</b> Вопрос сохраняется только на этом устройстве и пока не уходит психологам. Чтобы получить ответ сейчас, напиши в Службу психологической помощи по кнопкам выше.</div>
     <label class="field mt"><span>Тема</span>
       <select class="input" name="topic"><option>Эмоции и стресс</option><option>Личные границы</option><option>Конфликты</option><option>Травля / буллинг</option><option>Зависимости</option><option>Другое</option></select></label>
     <label class="field"><span>Вопрос</span><textarea class="input" name="text" placeholder="Опиши, что тебя беспокоит" maxlength="1500"></textarea></label>
-    <button class="btn">Отправить анонимно</button>
+    <button class="btn btn--soft">Сохранить вопрос (демо)</button>
   </form>
 
   ${mine.length ? `<div class="section-title"><h2>Мои вопросы</h2></div>
   ${mine.map(q => `<div class="card">
     <div class="row row--between"><span class="tag">${esc(q.topic)}</span><span class="small muted">${fmtDate(q.date)}</span></div>
     <p class="mt">${esc(q.text)}</p>
-    ${q.answer ? `<div class="card card--tint mt"><b class="small">Ответ психолога</b><p class="mt small">${esc(q.answer)}</p></div>` : `<p class="small muted mt">⏳ Ожидает ответа</p>`}
+    ${q.answer ? `<div class="card card--tint mt"><b class="small">Ответ психолога</b><p class="mt small">${esc(q.answer)}</p></div>` : `<p class="small muted mt">В демо-версии вопрос не отправляется психологам</p>`}
   </div>`).join('')}` : ''}
 
   <div class="section-title"><h2>Частые вопросы</h2></div>
@@ -779,7 +789,7 @@ const FORMS = {
     const u = me(); const text = f.text.value.trim();
     if (text.length < 10) return toast('Опиши вопрос чуть подробнее');
     db.questions.push({ id: uid(), user: u.email, topic: f.topic.value, text, date: today(), answer: '' });
-    save(); toast('Вопрос отправлен анонимно'); rerender();
+    save(); toast('Вопрос сохранён. В демо-версии он не уходит психологам'); rerender();
   },
   win: f => {
     const u = me(); const text = f.text.value.trim(); if (!text) return;

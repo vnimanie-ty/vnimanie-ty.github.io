@@ -228,6 +228,13 @@ details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .partners-strip { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 26px 0 8px; }
 .ps-poly { height: 30px; width: auto; }
 .ps-prof { height: 27px; width: auto; }
+.spp .small { color: rgba(255,255,255,.85); }
+.spp__btns { display: grid; gap: 8px; }
+.btn--light { background: #fff; color: var(--accent); }
+.btn--outline { background: transparent; color: #fff; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7) inset; }
+.spp__phone { margin-top: 12px; }
+.spp__phone a { color: #fff; font-weight: 700; }
+.demo-banner { background: var(--pink-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
 .demo-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
 
 /* admin */
