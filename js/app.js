@@ -41,6 +41,7 @@ const DOW_LONG = ['воскресенье', 'понедельник', 'втор�
 const fmtDate = s => { const d = parseYmd(s); return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`; };
 const uid = () => Math.random().toString(36).slice(2, 10);
 const hashPass = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'h' + (h >>> 0).toString(36); };
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const scaleById = id => SCALES.find(s => s.id === id);
 const emoById = id => EMOTIONS.find(e => e.id === id);
 const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
@@ -183,7 +184,7 @@ function screenAuth(r) {
   </form>`}
   <p class="center mt2"><a href="#/admin" class="small">Вход для организаторов</a> · <a href="index.html" class="small">О проекте</a></p>
   ${partnersStrip()}
-  <p class="demo-note">Демо-версия: данные хранятся только на этом устройстве.</p>`;
+  <p class="demo-note">Демо-версия: данные хранятся только на этом устройстве${isStandalone() ? '' : '. Хочешь пользоваться с экрана «Домой»? Сначала установи приложение, потом регистрируйся в нём'}.</p>`;
 }
 
 /* ---------- тест ---------- */
@@ -756,7 +757,13 @@ const FORMS = {
   login: f => {
     const d = Object.fromEntries(new FormData(f)); const email = (d.email || '').trim().toLowerCase();
     const u = db.users[email];
-    if (!u || u.pass !== hashPass(d.pass || '')) { authError = 'Неверная почта или пароль'; return rerenderKeepForm(f); }
+    if (!u) {
+      authError = isStandalone()
+        ? 'В этом приложении такого аккаунта нет. Приложение на экране «Домой» хранит данные отдельно от браузера — зарегистрируйся здесь заново, можно с той же почтой.'
+        : 'Аккаунт с такой почтой не найден на этом устройстве. Проверь почту или зарегистрируйся.';
+      return rerenderKeepForm(f);
+    }
+    if (u.pass !== hashPass(d.pass || '')) { authError = 'Неверный пароль'; return rerenderKeepForm(f); }
     authError = ''; localStorage.setItem(SESSION_KEY, email); go('#/home');
   },
   diary: f => {
