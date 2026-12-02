@@ -195,8 +195,8 @@ SCREENS.test = (r, u) => {
       <h1 class="mt">${first ? `<span class="serif">${esc(u.name)}</span>, давай познакомимся` : 'Пройти тест заново'}</h1>
       <p class="muted mt">20 коротких вопросов о том, как ты обычно себя чувствуешь и ведёшь. Это займёт около 4 минут.</p>
     </div>
-    <div class="card mt2 stack">
-      ${SCALES.map(s => `<div class="row">${scaleTag(s)}<span class="small muted">${s.desc}</span></div>`).join('')}
+    <div class="card mt2 scale-legend">
+      ${SCALES.map(s => `${scaleTag(s)}<span class="small muted">${s.desc}</span>`).join('')}
     </div>
     <div class="card card--tint mt small">
       Здесь нет правильных и неправильных ответов. Отвечай честно — результаты видишь только ты. Тест не является диагнозом.
@@ -300,7 +300,7 @@ SCREENS.home = (r, u) => {
   <a class="card card--accent" href="#/results" style="display:block;color:#fff">
     <div class="row row--between"><span class="muted small">Твой индекс</span><span class="small muted">Подробнее ›</span></div>
     <div class="index-big mt">${t.overall.toFixed(1)}<small> / 10</small></div>
-    <div class="minibars">${SCALES.map(s => `<div><i style="height:${Math.max(t.scores[s.id] * 10, 8)}%;--c:${s.color}"></i><span>${s.emoji}</span></div>`).join('')}</div>
+    <div class="minibars">${SCALES.map(s => `<div title="${s.name}: ${t.scores[s.id].toFixed(1)}"><b>${t.scores[s.id].toFixed(1)}</b><span class="mb-track"><i style="height:${Math.max(t.scores[s.id] * 10, 6)}%"></i></span><span class="mb-emo">${s.emoji}</span></div>`).join('')}</div>
   </a>
 
   <div class="card mt">

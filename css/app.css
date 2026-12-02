@@ -68,13 +68,15 @@ h3 { font-size: 17px; letter-spacing: -.01em; }
 
 /* forms */
 .field { display: block; margin-bottom: 14px; }
-.field > span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px 4px; }
+.field > span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
 .input { width: 100%; border: 0; border-radius: 14px; padding: 14px 15px; background: #fff; box-shadow: 0 0 0 1px var(--line) inset; outline: none; font-size: 16px; }
 .input:focus { box-shadow: 0 0 0 2px var(--accent) inset; }
 textarea.input { min-height: 96px; resize: vertical; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); margin: 6px 0 18px; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin-top: 1px; }
-.error { color: var(--danger); font-size: 14px; margin: -4px 0 12px 4px; }
+.error { color: var(--danger); font-size: 14px; margin: -4px 0 12px; }
+.scale-legend { display: grid; grid-template-columns: max-content 1fr; gap: 12px 14px; align-items: center; }
+.scale-legend .tag { justify-self: start; }
 
 /* segmented */
 .seg { display: flex; background: var(--tint); border-radius: 14px; padding: 4px; margin-bottom: 16px; }
@@ -96,10 +98,12 @@ textarea.input { min-height: 96px; resize: vertical; }
 .index-big { font-size: 46px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
 .index-big small { font-size: 16px; font-weight: 600; opacity: .7; }
 .card--accent .muted { color: rgba(255,255,255,.72); }
-.minibars { display: flex; gap: 6px; align-items: flex-end; height: 64px; margin-top: 14px; }
-.minibars div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
-.minibars i { display: block; width: 100%; border-radius: 6px; background: rgba(255,255,255,.92); border-top: 4px solid var(--c); min-height: 8px; }
-.minibars span { font-size: 15px; line-height: 1; }
+.minibars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 16px; }
+.minibars div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.minibars b { font-size: 12px; font-weight: 600; opacity: .85; }
+.mb-track { position: relative; width: 100%; height: 52px; border-radius: 10px; background: rgba(255,255,255,.18); overflow: hidden; }
+.mb-track i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 10px; background: rgba(255,255,255,.95); }
+.mb-emo { font-size: 15px; line-height: 1; }
 .emo-quick { display: flex; justify-content: space-between; gap: 4px; margin-top: 10px; }
 .emo-quick button { border: 0; background: var(--tint); border-radius: 14px; width: 54px; height: 54px; font-size: 26px; }
 .reminder { display: flex; gap: 12px; align-items: center; background: var(--pink-soft); border-radius: var(--r); padding: 14px 16px; margin-bottom: 12px; }
