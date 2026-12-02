@@ -22,6 +22,7 @@ function loadDB() {
   return seedDB();
 }
 let db = loadDB();
+SEED_EVENTS.forEach(se => { const e = db.events.find(x => x.id === se.id); if (e && /[„“]/.test(e.title)) e.title = se.title; });
 const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
 const me = () => { const e = localStorage.getItem(SESSION_KEY); return e ? db.users[e] || null : null; };
 
@@ -116,6 +117,7 @@ function render(keepScroll) {
     if (tab) tabbar.innerHTML = renderTabbar(tab);
     view.className = 'view' + (tab ? '' : ' view--plain');
   }
+  if (window.typograph) { typograph(view); typograph(tabbar); }
   if (!keepScroll) { view.classList.add('fade'); window.scrollTo(0, 0); } else window.scrollTo(0, y);
 }
 const rerender = () => render(true);

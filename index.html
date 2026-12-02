@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/fonts.css?v=7">
-  <link rel="stylesheet" href="css/landing.css?v=7">
+  <link rel="stylesheet" href="css/fonts.css?v=8">
+  <link rel="stylesheet" href="css/landing.css?v=8">
 </head>
 <body>
 
@@ -77,7 +77,7 @@
 
         <ul class="how__list">
           <li><span class="how__num">2</span><div><h3>Дневник эмоций</h3><p>Отмечай чувство и его силу одним касанием. Календарь покажет, как меняется фон.</p></div></li>
-          <li><span class="how__num">3</span><div><h3>Практики и привычки</h3><p>Небольшие задания вроде «одного вежливого „нет“» и трекер привычек с серией дней.</p></div></li>
+          <li><span class="how__num">3</span><div><h3>Практики и привычки</h3><p>Небольшие задания на каждый навык и трекер привычек, который считает серию дней.</p></div></li>
           <li><span class="how__num">4</span><div><h3>Материалы психологов</h3><p>Про буллинг, зависимости, конфликты и личные границы — коротко и со ссылкой на оригинал.</p></div></li>
           <li><span class="how__num">5</span><div><h3>Мероприятия и поддержка</h3><p>Тренинги и игры проекта с записью в один клик. Анонимный вопрос психологу.</p></div></li>
         </ul>
@@ -136,8 +136,15 @@
         <details><summary>Это правда бесплатно?</summary><p>Да. Платформу делает проект Московского Политеха при поддержке Профкома — платить ничего не нужно.</p></details>
         <details><summary>Кто увидит мои ответы?</summary><p>Только ты. Результаты теста и дневник хранятся на твоём устройстве. Вопросы психологу уходят анонимно — без имени и почты.</p></details>
         <details><summary>Тест — это диагноз?</summary><p>Нет. Это способ посмотреть на себя со стороны и понять, с чего начать. Он не заменяет консультацию специалиста.</p></details>
-        <details><summary>Нужно что-то скачивать?</summary><p>Нет, всё работает в браузере. Если хочешь, добавь на экран телефона как приложение: на iPhone — «Поделиться» → «На экран „Домой“», на Android — меню ⋮ → «Установить приложение».</p><button class="link" id="installBtn" hidden>Установить сейчас</button></details>
-        <details><summary>Что, если мне плохо прямо сейчас?</summary><p>Позвони — это бесплатно и круглосуточно: <a href="tel:051">051</a> (Московская служба психологической помощи) или <a href="tel:88002225571">8 800 222-55-71</a> (линия для студентов). Если есть угроза жизни — <a href="tel:112">112</a>. В будни можно записаться в Службу психологической помощи Политеха: <a href="tel:+74952230541">+7 495 223-05-41</a>.</p></details>
+        <details><summary>Нужно что-то скачивать?</summary><p>Нет, всё работает в браузере. Если хочешь, добавь сайт на экран телефона, и он будет открываться как обычное приложение:</p>
+          <ul class="faq__steps"><li><b>iPhone:</b> кнопка «Поделиться», затем «На экран Домой»</li><li><b>Android:</b> меню браузера, затем «Установить приложение»</li></ul><button class="link" id="installBtn" hidden>Установить сейчас</button></details>
+        <details><summary>Что, если мне плохо прямо сейчас?</summary><p>Позвони, это бесплатно:</p>
+          <ul class="faq__phones">
+            <li><a href="tel:051">051</a><span>Московская служба психологической помощи, круглосуточно</span></li>
+            <li><a href="tel:88002225571">8 800 222-55-71</a><span>Линия помощи студентам, круглосуточно</span></li>
+            <li><a href="tel:112">112</a><span>Если есть угроза жизни</span></li>
+            <li><a href="tel:+74952230541">+7 495 223-05-41</a><span>Служба психологической помощи Политеха, по будням</span></li>
+          </ul></details>
       </div>
     </div>
   </section>
@@ -177,7 +184,9 @@
   <div class="wrap"><p class="foot__copy">© Проект «Внимание: ты», 2026 · Демо-версия</p></div>
 </footer>
 
+<script src="js/typo.js?v=8"></script>
 <script>
+  typograph(document.body);
   let deferred;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.getElementById('installBtn').hidden = false; });
   document.getElementById('installBtn').addEventListener('click', () => { if (deferred) { deferred.prompt(); deferred = null; } });

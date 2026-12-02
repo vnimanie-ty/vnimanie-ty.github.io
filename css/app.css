@@ -205,6 +205,10 @@ textarea.input { min-height: 96px; resize: vertical; }
 details { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line) inset; padding: 14px 16px; }
 details + details { margin-top: 8px; }
 summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+summary:focus { outline: none; }
+summary:focus-visible { color: var(--accent); }
+summary::-webkit-details-marker { display: none; }
+a[href^="tel:"] { white-space: nowrap; }
 summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
 details[open] summary::after { content: "–"; }
 details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
