@@ -91,12 +91,10 @@ h3 { font-size: 19px; letter-spacing: -.01em; margin-bottom: 6px; }
 .partner span { color: var(--muted); font-size: 14px; }
 .partner { min-height: 96px; }
 .partner__img { height: 46px; width: auto; flex: none; }
-.partner__img--mark { height: 40px; mix-blend-mode: multiply; }
 .partner__role { margin-left: auto; }
 .footer__logos { display: flex; align-items: center; gap: 26px; margin-top: 18px; }
 .fl-poly { height: 34px; width: auto; }
-.fl-prof { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
-.fl-prof img { height: 26px; mix-blend-mode: multiply; }
+.fl-prof { height: 30px; width: auto; }
 .partner__logo { width: 56px; height: 56px; flex: none; border-radius: 16px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
 .partner__logo--alt { background: var(--accent-2); color: var(--ink); }
 

@@ -136,7 +136,7 @@ const renderTabbar = active => TABS.map(([id, label]) =>
 const partnersStrip = () => `
   <div class="partners-strip">
     <img src="img/partners/mospolytech.svg" alt="Московский Политех" class="ps-poly">
-    <span class="ps-prof"><img src="img/partners/profkom-mark.png" alt="">Профком<br>Политеха</span>
+    <img src="img/partners/profkom.svg" alt="Профком Политеха" class="ps-prof">
   </div>`;
 
 const topBar = (title, backHash) => `<div class="top">${backHash ? `<a class="back" href="${backHash}" aria-label="Назад">‹</a>` : ''}<h1>${title}</h1></div>`;

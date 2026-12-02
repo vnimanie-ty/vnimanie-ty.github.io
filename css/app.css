@@ -219,8 +219,7 @@ details p { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .auth-hero h1 b { color: var(--accent); }
 .partners-strip { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 26px 0 8px; }
 .ps-poly { height: 30px; width: auto; }
-.ps-prof { display: inline-flex; align-items: center; gap: 7px; font-size: 9px; line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
-.ps-prof img { height: 22px; mix-blend-mode: multiply; }
+.ps-prof { height: 27px; width: auto; }
 .demo-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
 
 /* admin */
