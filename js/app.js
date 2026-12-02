@@ -22,7 +22,7 @@ function loadDB() {
   return seedDB();
 }
 let db = loadDB();
-SEED_EVENTS.forEach(se => { const e = db.events.find(x => x.id === se.id); if (e && /[„“]/.test(e.title)) e.title = se.title; });
+SEED_EVENTS.forEach(se => { const e = db.events.find(x => x.id === se.id); if (e && e.title !== se.title && /[„“]|Как отказывать/.test(e.title)) e.title = se.title; });
 const save = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
 const me = () => { const e = localStorage.getItem(SESSION_KEY); return e ? db.users[e] || null : null; };
 
